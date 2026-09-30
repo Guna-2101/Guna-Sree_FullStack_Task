@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background-color: #4b0082;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* Main Section */
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .welcome h2 {
+            color: #4b0082;
+        }
+
+        /* Events */
+        .events {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .event {
+            background-color: white;
+            width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px gray;
+            text-align: center;
+        }
+
+        .event h3 {
+            color: #4b0082;
+        }
+
+        .event p {
+            line-height: 1.6;
+        }
+
+        .register {
+            background-color: #4b0082;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .register:hover {
+            background-color: #6a0dad;
+        }
+
+        /* Registration Form */
+        .registration {
+            width: 500px;
+            max-width: 90%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px gray;
+        }
+
+        .registration h2 {
+            text-align: center;
+            color: #4b0082;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit:hover {
+            background-color: #6a0dad;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: #4b0082;
+            color: white;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Event Management</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#registration">Registration</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Welcome -->
+    <section class="welcome" id="home">
+        <h2>Welcome to Our Event Management System</h2>
+        <p>
+            Discover exciting events, register easily, and enjoy
+            memorable experiences with us!
+        </p>
+    </section>
+
+    <!-- Events -->
+    <section id="events">
+        <h2 style="text-align:center; margin-top:30px;">
+            Upcoming Events
+        </h2>
+
+        <div class="events">
+
+            <div class="event">
+                <h3>Tech Fest 2026</h3>
+                <p>
+                    📅 Date: 10 October 2026
+                </p>
+                <p>
+                    📍 Venue: College Auditorium
+                </p>
+                <p>
+                    💻 Technical Events, Coding & Robotics
+                </p>
+
+                <button class="register"
+                    onclick="selectEvent('Tech Fest 2026')">
+                    Register
+                </button>
+            </div>
+
+            <div class="event">
+                <h3>Cultural Fest</h3>
+                <p>
+                    📅 Date: 20 October 2026
+                </p>
+                <p>
+                    📍 Venue: College Ground
+                </p>
+                <p>
+                    🎵 Dance, Music & Cultural Programs
+                </p>
+
+                <button class="register"
+                    onclick="selectEvent('Cultural Fest')">
+                    Register
+                </button>
+            </div>
+
+            <div class="event">
+                <h3>Sports Meet</h3>
+                <p>
+                    📅 Date: 5 November 2026
+                </p>
+                <p>
+                    📍 Venue: College Sports Ground
+                </p>
+                <p>
+                    🏆 Cricket, Volleyball & Athletics
+                </p>
+
+                <button class="register"
+                    onclick="selectEvent('Sports Meet')">
+                    Register
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section class="registration" id="registration">
+
+        <h2>Event Registration</h2>
+
+        <form onsubmit="registerEvent(event)">
+
+            <label>Full Name:</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email:</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter phone number" required>
+
+            <label>Select Event:</label>
+            <select id="event" required>
+                <option value="">-- Select Event --</option>
+                <option>Tech Fest 2026</option>
+                <option>Cultural Fest</option>
+                <option>Sports Meet</option>
+            </select>
+
+            <label>Number of Participants:</label>
+            <input type="number" id="participants"
+                   min="1" max="10" required>
+
+            <label>Message:</label>
+            <textarea id="message"
+                      rows="4"
+                      placeholder="Enter your message"></textarea>
+
+            <button class="submit" type="submit">
+                Submit Registration
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+<footer id="contact">
+    <p>© 2026 Event Management System</p>
+    <p>Email: events@example.com | Phone: 9876543210</p>
+</footer>
+
+<script>
+
+function selectEvent(eventName) {
+    document.getElementById("event").value = eventName;
+
+    document.getElementById("registration")
+        .scrollIntoView({ behavior: "smooth" });
+}
+
+function registerEvent(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let selectedEvent = document.getElementById("event").value;
+
+    alert(
+        "Registration Successful!\n\n" +
+        "Name: " + name + "\n" +
+        "Event: " + selectedEvent
+    );
+}
+
+</script>
+
+</body>
+</html>

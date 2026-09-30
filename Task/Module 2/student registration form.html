@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 500px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .gender {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 120px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        input[type="reset"] {
+            background-color: #f44336;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    <form>
+
+        <label>Full Name:</label>
+        <input type="text" name="fullname" placeholder="Enter your full name" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label>Gender:</label>
+        <input type="radio" class="gender" name="gender" value="Male"> Male
+        <input type="radio" class="gender" name="gender" value="Female"> Female
+        <input type="radio" class="gender" name="gender" value="Other"> Other
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" placeholder="Enter phone number" required>
+
+        <label>Course:</label>
+        <select name="course">
+            <option value="">-- Select Course --</option>
+            <option>B.E. Electronics and Communication Engineering</option>
+            <option>B.E. Computer Science Engineering</option>
+            <option>B.E. Electrical and Electronics Engineering</option>
+            <option>B.Tech Information Technology</option>
+            <option>B.E. Mechanical Engineering</option>
+        </select>
+
+        <label>Department:</label>
+        <select name="department">
+            <option value="">-- Select Department --</option>
+            <option>ECE</option>
+            <option>CSE</option>
+            <option>EEE</option>
+            <option>IT</option>
+            <option>Mechanical</option>
+        </select>
+
+        <label>Address:</label>
+        <textarea name="address" rows="4" placeholder="Enter your address"></textarea>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+
+        <div class="buttons">
+            <input type="submit" value="Register">
+            <input type="reset" value="Clear">
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
